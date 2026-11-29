@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tharun Captures</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0C0C0E}
+a{color:#F5B800;text-decoration:none}a:hover{color:#FFD24D}
+*{box-sizing:border-box}
+.wrap{max-width:1320px;margin:0 auto;padding:0 48px}
+.disp{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:0.01em;line-height:0.9;margin:0}
+.nav a{color:#EDEAE3;font-size:13px;letter-spacing:0.14em;text-transform:uppercase;transition:color .25s}
+.nav a:hover{color:#F5B800}
+.ph{position:relative;overflow:hidden;border:0;padding:0;margin:0;cursor:pointer;width:100%;height:100%;display:block;text-align:left;font:inherit;color:inherit;border-radius:2px}
+.ph .fill{position:absolute;inset:0;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s}
+.ph:hover .fill,.ph:focus-visible .fill{transform:scale(1.045);filter:brightness(1.12)}
+.ph .cap{position:absolute;left:16px;bottom:14px;right:16px;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:rgba(255,255,255,0.82);opacity:.0;transform:translateY(6px);transition:opacity .35s,transform .35s}
+.ph:hover .cap,.ph:focus-visible .cap{opacity:1;transform:none}
+.ph:focus-visible{outline:2px solid #F5B800;outline-offset:3px}
+.mosaic{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:110px;gap:12px}
+.s-a{grid-column:span 7;grid-row:span 4}.s-b{grid-column:span 5;grid-row:span 2}.s-c{grid-column:span 5;grid-row:span 2}
+.s-d{grid-column:span 4;grid-row:span 3}.s-e{grid-column:span 4;grid-row:span 3}.s-f{grid-column:span 4;grid-row:span 3}
+.s-g{grid-column:span 12;grid-row:span 3}
+.cards{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.cards > *:nth-child(-n+3){grid-column:span 4}.cards > *:nth-child(n+4){grid-column:span 3}
+.card{background:#141414;border:1px solid #232326;border-radius:2px;padding:0;cursor:pointer;text-align:left;color:#EDEAE3;font:inherit;transition:border-color .3s,transform .4s}
+.card:hover{border-color:#F5B800;transform:translateY(-4px)}
+.card:focus-visible{outline:2px solid #F5B800;outline-offset:3px}
+.card .imgbox{position:relative;aspect-ratio:4/5;overflow:hidden}
+.card .imgbox .fill{position:absolute;inset:0;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.card:hover .imgbox .fill{transform:scale(1.05)}
+.about{display:grid;grid-template-columns:5fr 7fr;gap:72px;align-items:start}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.contact{display:grid;grid-template-columns:5fr 7fr;gap:72px}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field label{font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#A9A6A0}
+.field input,.field select,.field textarea{background:#141414;border:1px solid #2A2A2E;color:#EDEAE3;font:inherit;font-size:15px;padding:14px 16px;border-radius:2px;min-height:48px;transition:border-color .25s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:#F5B800}
+.full{grid-column:1 / -1}
+.btn{display:inline-flex;align-items:center;gap:10px;background:#F5B800;color:#0C0C0E;border:0;font:inherit;font-weight:600;font-size:14px;letter-spacing:0.12em;text-transform:uppercase;padding:16px 28px;min-height:52px;cursor:pointer;border-radius:2px;transition:background .25s,transform .25s}
+.btn:hover{background:#FFD24D;color:#0C0C0E;transform:translateY(-2px)}
+.ghost{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:1px solid #3A3A3E;color:#EDEAE3;font-size:13px;letter-spacing:0.14em;text-transform:uppercase;border-radius:2px;transition:border-color .25s,color .25s}
+.ghost:hover{border-color:#F5B800;color:#F5B800}
+.lbbtn{width:52px;height:52px;border-radius:50%;border:1px solid #3A3A3E;background:rgba(12,12,14,0.7);color:#EDEAE3;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .25s,color .25s}
+.lbbtn:hover{border-color:#F5B800;color:#F5B800}
+.vf{position:absolute;width:28px;height:28px;border-color:#F5B800;border-style:solid}
+.hero-grid{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:end}
+@media (max-width:960px){
+.wrap{padding:0 20px}
+.hero-grid,.about,.contact{grid-template-columns:1fr;gap:40px}
+.cards{grid-template-columns:1fr}.cards > *{grid-column:auto !important}
+.cols{grid-template-columns:1fr;gap:28px}
+.mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px;gap:8px}
+.s-a{grid-column:span 2;grid-row:span 2}.s-b,.s-c,.s-d,.s-e{grid-column:span 1;grid-row:span 1}.s-f{grid-column:span 2;grid-row:span 2}.s-g{grid-column:span 2;grid-row:span 2}
+.fgrid{grid-template-columns:1fr}
+.nav{gap:18px !important}
+.hide-sm{display:none !important}
+}
+</style>
+</helmet>
+
+<div style="font-family: 'Inter', system-ui, sans-serif; color: #EDEAE3; background: #0C0C0E; width: 100%; min-height: 100vh">
+
+  <!-- NAV -->
+  <header style="position: sticky; top: 0; z-index: 20; background: rgba(12,12,14,0.86); backdrop-filter: blur(10px); border-bottom: 1px solid #1E1E21">
+    <div class="wrap" style="display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 16px">
+      <a href="#top" aria-label="Tharun Captures home" style="display: flex; align-items: center; gap: 12px; color: #EDEAE3">
+        <img src="./assets/b8c19c788921f09bc946c69da32911d8.jpg" alt="" style="height: 40px; width: auto; display: block; mix-blend-mode: screen">
+        <span style="font-size: 17px; font-weight: 300; letter-spacing: 0.22em; text-transform: lowercase; color: #F2EFE8">tharun<span style="color: #D8B56A">captures</span></span>
+      </a>
+      <nav class="nav" style="display: flex; gap: 36px" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="top" style="padding: 72px 0 96px">
+    <div class="wrap">
+      <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 36px">
+        <span style="width: 40px; height: 2px; background: #F5B800"></span>
+        <span style="font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: #A9A6A0">Light · Mood · Story</span>
+      </div>
+      <div class="hero-grid">
+        <h1 class="disp" style="font-size: clamp(64px, 11vw, 168px)">Photography<br><span style="color: #F5B800">Portfolio</span></h1>
+        <div style="display: flex; flex-direction: column; gap: 28px; padding-bottom: 14px">
+          <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #C9C6BF; max-width: 420px">Tharun Captures — photography from Chennai. Cars and bikes, people, food, culture and the streets, told through light, emotion and perspective.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px">
+            <a class="btn" href="#work">View work
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg>
+            </a>
+            <a class="ghost" href="#about">About</a>
+            <a class="ghost" href="#contact">Contact</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- signature visual -->
+      <button class="ph" style="margin-top: 64px; height: clamp(320px, 52vw, 640px)" onClick="{{ heroOpen }}" aria-label="Open signature image">
+        <img class="fill" src="./assets/d3f907b0ccaedd8806aad41ab2566caf.jpg" alt="Motorcycle parked in tall grass beside water at night, headlight glowing" fetchpriority="high" decoding="async" style="width: 100%; height: 100%; object-fit: cover; object-position: 60% 55%">
+        <div class="fill" style="background: linear-gradient(180deg, rgba(12,12,14,0) 60%, rgba(12,12,14,0.7) 100%)"></div>
+        <span class="vf" style="top: 24px; left: 24px; border-width: 2px 0 0 2px"></span>
+        <span class="vf" style="top: 24px; right: 24px; border-width: 2px 2px 0 0"></span>
+        <span class="vf" style="bottom: 24px; left: 24px; border-width: 0 0 2px 2px"></span>
+        <span class="vf" style="bottom: 24px; right: 24px; border-width: 0 2px 2px 0"></span>
+        <div class="hide-sm" style="position: absolute; left: 40px; bottom: 36px; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(237,234,227,0.75)">Night by the water · Automotive</div>
+      </button>
+    </div>
+  </section>
+
+  <!-- MOSAIC -->
+  <section id="work" style="padding: 40px 0 120px">
+    <div class="wrap">
+      <div style="display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 40px">
+        <div>
+          <span style="font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: #F5B800">01 — Selected frames</span>
+          <h2 class="disp" style="font-size: clamp(44px, 6vw, 88px); margin-top: 14px">Visual Mosaic</h2>
+        </div>
+        <p style="margin: 0; max-width: 360px; color: #A9A6A0; font-size: 15px; line-height: 1.6">Light, shadow and everything in between. Tap any frame to view it full screen.</p>
+      </div>
+      <div class="mosaic">
+        <sc-for list="{{ mosaic }}" as="m" hint-placeholder-count="7">
+          <div class="{{ m.cls }}">
+            <button class="ph" onClick="{{ m.open }}" aria-label="Open {{ m.label }}">
+              <div class="fill" style="background: {{ m.bg }}"></div>
+              <sc-if value="{{ m.hasImg }}" hint-placeholder-val="{{ false }}">
+                <img class="fill" src="{{ m.src }}" alt="{{ m.label }}" loading="lazy" decoding="async" style="width: 100%; height: 100%; object-fit: cover; object-position: {{ m.pos }}">
+              </sc-if>
+              <span class="cap">{{ m.label }}</span>
+            </button>
+          </div>
+        </sc-for>
+      </div>
+
+      <!-- COLLECTIONS -->
+      <div style="margin-top: 120px; display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 40px">
+        <div>
+          <span style="font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: #F5B800">02 — Curated series</span>
+          <h2 class="disp" style="font-size: clamp(44px, 6vw, 88px); margin-top: 14px">Collections</h2>
+        </div>
+      </div>
+      <div class="cards">
+        <sc-for list="{{ collections }}" as="c" hint-placeholder-count="7">
+          <button class="card" onClick="{{ c.open }}" aria-label="Open {{ c.title }} gallery">
+            <div class="imgbox"><div class="fill" style="background: {{ c.bg }}"></div>
+              <sc-if value="{{ c.hasImg }}" hint-placeholder-val="{{ false }}">
+                <img class="fill" src="{{ c.cover }}" alt="{{ c.title }} cover" loading="lazy" decoding="async" style="width: 100%; height: 100%; object-fit: cover">
+              </sc-if>
+              <span style="position: absolute; top: 18px; left: 18px; font-size: 11px; letter-spacing: 0.18em; color: #F5B800">{{ c.num }}</span>
+            </div>
+            <div style="padding: 24px 24px 26px; display: flex; justify-content: space-between; align-items: end; gap: 16px">
+              <div>
+                <div class="disp" style="font-size: 30px; line-height: 1">{{ c.title }}</div>
+                <div style="margin-top: 10px; font-size: 13px; color: #A9A6A0">{{ c.count }} frames</div>
+              </div>
+              <svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="#F5B800" stroke-width="1.6" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"></path></svg>
+            </div>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" style="background: #F2EFE8; color: #141414; padding: 120px 0">
+    <div class="wrap">
+      <div class="about">
+        <div style="position: relative">
+          <img src="./assets/2e48161d3b007da762d21f815fcad2a6.jpg" alt="Black and white portrait of the photographer sitting on a chair holding a camera" loading="lazy" decoding="async" style="display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 2px; position: relative; z-index: 1">
+          <div style="position: absolute; right: -14px; bottom: -14px; width: 120px; height: 120px; border: 2px solid #F5B800; z-index: 0; pointer-events: none"></div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 36px">
+          <span style="font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: #6B5100">03 — About · Tharun Kumar</span>
+          <h2 class="disp" style="font-size: clamp(36px, 4.4vw, 64px); line-height: 1">“Every photograph has a story. My goal is to capture it through my perspective.”</h2>
+          <div style="display: flex; flex-direction: column; gap: 16px; max-width: 620px; font-size: 17px; line-height: 1.7; color: #3A3833">
+            <p style="margin: 0">I'm Tharun Kumar, a photographer based in Gummidipoondi, Chennai. Photography started as an interest during my engineering journey, but gradually it became my passion and creative identity. I discovered my love for capturing stories through light, emotions, perspectives and moments.</p>
+            <p style="margin: 0">I'm currently pursuing a Diploma in Professional Photography, continuously developing my creative and technical skills while exploring different genres of photography.</p>
+          </div>
+          <div class="cols" style="border-top: 1px solid #D6D1C6; padding-top: 32px">
+            <div>
+              <h3 class="disp" style="font-size: 22px; margin-bottom: 16px">Specialties</h3>
+              <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; font-size: 15px; color: #3A3833">
+                <li>Light painting</li><li>Long exposure</li><li>Studio &amp; creative lighting</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="disp" style="font-size: 22px; margin-bottom: 16px">Genres</h3>
+              <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; font-size: 15px; color: #3A3833">
+                <li>Automotive</li><li>Portraits, maternity &amp; baby</li><li>Bharatanatyam &amp; events</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="disp" style="font-size: 22px; margin-bottom: 16px">Gear / Workflow</h3>
+              <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; font-size: 15px; color: #3A3833">
+                <li>Canon EOS 5D Mark III</li><li>Modern camera systems &amp; lenses</li><li>Professional photography equipment</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="padding: 120px 0 80px; background: #0C0C0E">
+    <div class="wrap">
+      <div class="contact">
+        <div style="display: flex; flex-direction: column; gap: 28px">
+          <span style="font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: #F5B800">04 — Booking</span>
+          <h2 class="disp" style="font-size: clamp(64px, 8.5vw, 132px)">Let's make<br><span style="color: #F5B800">something.</span></h2>
+          <p style="margin: 0; color: #A9A6A0; font-size: 16px; line-height: 1.6; max-width: 380px">For shoots, enquiries and collaborations, send me a DM on Instagram or message me on WhatsApp. Tell me the idea, the place and the light you're imagining.</p>
+          <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 8px; font-size: 15px">
+            <a href="https://www.instagram.com/_tharuncaptures_1126/" target="_blank" rel="noopener">Instagram — @_tharuncaptures_1126</a>
+            <a href="tel:+916379844646">Call / WhatsApp — +91 63798 44646</a>
+            <span style="color: #C9C6BF">Gummidipoondi, Chennai · Tamil Nadu, India</span>
+          </div>
+        </div>
+
+        <div>
+          <div style="border: 1px solid #2A2A2E; background: #141414; padding: clamp(28px, 4vw, 48px); display: flex; flex-direction: column; gap: 28px">
+            <div style="display: flex; align-items: center; gap: 14px">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F5B800" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.8" fill="#F5B800"></circle></svg>
+              <span style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #A9A6A0">Bookings via Instagram or WhatsApp</span>
+            </div>
+            <div class="disp" style="font-size: clamp(32px, 3.6vw, 48px); line-height: 1">Send a message with</div>
+            <ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; font-size: 15px; color: #C9C6BF" class="fgrid">
+              <li style="border-top: 1px solid #2A2A2E; padding-top: 12px"><span style="color: #F5B800">01</span>&nbsp; Your name</li>
+              <li style="border-top: 1px solid #2A2A2E; padding-top: 12px"><span style="color: #F5B800">02</span>&nbsp; Shoot type</li>
+              <li style="border-top: 1px solid #2A2A2E; padding-top: 12px"><span style="color: #F5B800">03</span>&nbsp; Date &amp; location</li>
+              <li style="border-top: 1px solid #2A2A2E; padding-top: 12px"><span style="color: #F5B800">04</span>&nbsp; Your idea or references</li>
+            </ol>
+            <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #8E8B85">Automotive · Portraits &amp; models · Traditional · Maternity · Baby · Food &amp; restaurants · Corporate events · Bharatanatyam &amp; culture</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px">
+              <a class="btn" href="https://ig.me/m/_tharuncaptures_1126" target="_blank" rel="noopener">Message on Instagram
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg>
+              </a>
+              <a class="ghost" href="https://wa.me/916379844646" target="_blank" rel="noopener">WhatsApp</a>
+              <a class="ghost" href="tel:+916379844646">Call</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 120px; display: flex; justify-content: center">
+        <img src="./assets/68c46975629a92d931f761d037ded5bf.jpg" alt="Tharun Captures — Photography | Videography" loading="lazy" style="width: 260px; max-width: 70%; height: auto; display: block; mix-blend-mode: screen">
+      </div>
+      <footer style="margin-top: 48px; padding-top: 28px; border-top: 1px solid #1E1E21; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #8E8B85">
+        <span>© 2026 Tharun Captures · Tharun Kumar</span>
+        <a href="#top">Back to top ↑</a>
+      </footer>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX -->
+  <sc-if value="{{ lb.open }}" hint-placeholder-val="{{ false }}">
+    <div role="dialog" aria-modal="true" aria-label="{{ lb.title }}" style="position: fixed; inset: 0; z-index: 100; background: rgba(8,8,9,0.96); display: flex; flex-direction: column; padding: 24px">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 0 8px 20px">
+        <div style="display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap">
+          <span class="disp" style="font-size: 26px">{{ lb.title }}</span>
+          <span style="font-size: 12px; letter-spacing: 0.18em; color: #F5B800">{{ lb.counter }}</span>
+        </div>
+        <button class="lbbtn" onClick="{{ close }}" aria-label="Close gallery">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"></path></svg>
+        </button>
+      </div>
+      <div style="flex: 1; min-height: 0; position: relative; display: flex; align-items: center; justify-content: center; gap: 16px">
+        <button class="lbbtn" onClick="{{ prev }}" aria-label="Previous image" style="flex-shrink: 0">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 3L5 8l5 5"></path></svg>
+        </button>
+        <sc-if value="{{ lb.hasImg }}" hint-placeholder-val="{{ false }}">
+          <figure style="flex: 1; height: 100%; max-width: 1400px; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; min-width: 0">
+            <img src="{{ lb.img }}" alt="{{ lb.label }}" decoding="async" style="max-width: 100%; max-height: calc(100% - 34px); object-fit: contain; border-radius: 2px; display: block">
+            <figcaption style="font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(237,234,227,0.8)">{{ lb.label }}</figcaption>
+          </figure>
+        </sc-if>
+        <sc-if value="{{ lb.noImg }}" hint-placeholder-val="{{ true }}">
+          <div style="flex: 1; height: 100%; max-width: 1200px; position: relative; border-radius: 2px; overflow: hidden; background: {{ lb.bg }}; display: flex; align-items: flex-end">
+            <span style="padding: 20px 24px; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(237,234,227,0.8)">{{ lb.label }}</span>
+          </div>
+        </sc-if>
+        <button class="lbbtn" onClick="{{ next }}" aria-label="Next image" style="flex-shrink: 0">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"></path></svg>
+        </button>
+      </div>
+      <div style="display: flex; gap: 8px; justify-content: center; padding-top: 20px; flex-wrap: wrap">
+        <sc-for list="{{ lb.thumbs }}" as="t" hint-placeholder-count="6">
+          <button onClick="{{ t.go }}" aria-label="Show image {{ t.n }}" style="width: 64px; height: 44px; border: 2px solid {{ t.ring }}; padding: 0; cursor: pointer; background: {{ t.bg }}; border-radius: 2px; overflow: hidden">
+            <sc-if value="{{ t.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ t.sm }}" alt="" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block"></sc-if>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4700}}'>
+const T = {
+  amber: 'radial-gradient(ellipse 70% 80% at 30% 40%, #8A5A10 0%, #3A2508 45%, #0E0C0A 100%)',
+  dusk: 'linear-gradient(160deg, #2B2A3E 0%, #6E4A3A 55%, #D08A3A 100%)',
+  noir: 'radial-gradient(ellipse 40% 60% at 65% 35%, #5A5A5E 0%, #1E1E21 55%, #0A0A0B 100%)',
+  teal: 'linear-gradient(200deg, #0F2A2E 0%, #1C4A4E 50%, #0B1416 100%)',
+  neon: 'radial-gradient(ellipse 60% 70% at 50% 70%, #6A1F3A 0%, #24101E 50%, #0B0A10 100%)',
+  bone: 'linear-gradient(180deg, #CFC6B4 0%, #9A8E78 60%, #4A4238 100%)',
+  harbour: 'linear-gradient(180deg, #1B2B3A 0%, #3E5466 45%, #C69A5A 85%, #2A2016 100%)',
+  studio: 'radial-gradient(ellipse 50% 50% at 50% 45%, #3A3A3C 0%, #141414 70%)',
+  gold: 'linear-gradient(135deg, #F5B800 0%, #8A5A00 50%, #1A1206 100%)'
+};
+const P = {
+  night:  { img: './assets/d3f907b0ccaedd8806aad41ab2566caf.jpg', sm: './assets/d92c651cb91320d284d42df63de48315.jpg', label: 'Night by the water' },
+  bridge: { img: './assets/be4e11bcf0251b2eb911ea44e47ecc65.jpg', sm: './assets/1aa332363031f0acb90e7ba2dd75ca5e.jpg', label: 'Continental GT · the bridge' },
+  bloom:  { img: './assets/cb6dd58e8ed477daf0ceffe14c345d74.jpg', sm: './assets/ee2e7dc7b50b62666526874753ba161b.jpg', label: 'Chrome & bougainvillea' },
+  rxz:    { img: './assets/617552cafe2c6511ad68f2c1b50f3ce0.jpg', sm: './assets/e5029803db1cdafff62f9f03982268d1.jpg', label: 'Yamaha RX-Z · fishing harbour' },
+  hilux:  { img: './assets/3a741ad1861b6b6e0d2e9530664f917d.jpg', sm: './assets/50592032ece2d624291a288917622c9e.jpg', label: 'Toyota Hilux · details' },
+  bnSun:  { img: './assets/da0183403e056148705143e4a631fdde.jpg', sm: './assets/63376da2160ee59c69c9f8c3d8a8ec1b.jpg', label: 'Bharatanatyam · golden stage' },
+  bnArch: { img: './assets/573f9a43d7a0612aa451aead3b0f41d7.jpg', sm: './assets/98322018fbf886acb6a6e0709c4881aa.jpg', label: 'Bharatanatyam · the arch' },
+  bnWing: { img: './assets/8001326d0d09c6289bd3e90052678105.jpg', sm: './assets/cddd4580aa9a8037a348702685857591.jpg', label: 'Waiting in the wings' },
+  troupe: { img: './assets/8041d16603c7301321940b9a57045a47.jpg', sm: './assets/953b31cc30de801c9a9234dedf91ee3c.jpg', label: 'College fest · group dance' },
+  crowd:  { img: './assets/668c5a233caa435d7cd48006ab043f4b.jpg', sm: './assets/f974d0630d71766e2a10ea69222355d1.jpg', label: 'Facing the crowd' },
+  xmas:   { img: './assets/f067237e260d8b286a3628968d897f1f.jpg', sm: './assets/6c5aa88f8504a599cbe5efc555fbd3a0.jpg', label: 'Christmas dessert table' },
+  orange: { img: './assets/c65942e0eadf708832cb4ff56a8d75a4.jpg', sm: './assets/6cb9f2f75f996d35d50268059fb29492.jpg', label: 'Candied orange jar' },
+  glass:  { img: './assets/fc88c77a0de133e13e3e82a2a12e3b6e.jpg', sm: './assets/3d09ffe82116a943ce5c69dd2abbb0af.jpg', label: 'Glassware · rooftop bar' },
+  terrace:{ img: './assets/4ba40502cfd3021c8af5a2ccbf540660.jpg', sm: './assets/f1b3a29835a44d6ee35f0fe53966a78e.jpg', label: 'Rooftop table setting' },
+  sunset: { img: './assets/07937060c55a5e13ed5547ff139d3148.jpg', sm: './assets/d949c8b680386be07aed8001fde53732.jpg', label: 'Sunset service' },
+  wheel:  { img: './assets/14eb1e46a07f6aa9767368186a17a2d9.jpg', sm: './assets/7abfb9aeb3d105bd3fcf31a092515980.jpg', label: 'Spinning wheel · long exposure' },
+  fair:   { img: './assets/5605588c26b3b4519b289bddf4db9f63.jpg', sm: './assets/1dff68d290bdd1d4d22846f66e7500b9.jpg', label: 'Fairground at night' },
+  wave:   { img: './assets/8ad2294e2673f4a3348f25d0bea26d51.jpg', sm: './assets/518cf910bf0e55c183b13426d0869a47.jpg', label: 'Light painting portrait' },
+  bday:   { img: './assets/654d5c1d7af57229a3c664eb15abda93.jpg', sm: './assets/34db6fa4490a0959968b5b1696db2092.jpg', label: 'First birthday' },
+  shades: { img: './assets/1bd9e0c0a274784a59a14fdc8382062e.jpg', sm: './assets/4f816d62802c19b671d10adde265ea6e.jpg', label: 'Little one in shades' },
+  matA:   { img: './assets/2e2599c126581175cb274090df0e11c2.jpg', sm: './assets/d3f2f6b20b7279b0507020ee24d6d4fc.jpg', label: 'Maternity · golden fields' },
+  matB:   { img: './assets/9b32cb39a3ae0153870948a7647986fc.jpg', sm: './assets/54f2148220f75890e4bae76a986721a7.jpg', label: 'Maternity · தாயவள்' },
+  matC:   { img: './assets/3654b66edde02e7f0e24da065531a4b7.jpg', sm: './assets/2911321346e7449637ed7824e7211ad7.jpg', label: 'Maternity · hands & heart' },
+  spot:   { img: './assets/0d7a5600268085ac80a76da93e6bade5.jpg', sm: './assets/7121192324851ac0ed531df7bcb3b416.jpg', label: 'Spotlight portrait' },
+  red:    { img: './assets/9cc99639622bc9dafd0ad786643e0726.jpg', sm: './assets/95e56b2201fd7ceed3b062382998fd1d.jpg', label: 'Red room · studio' },
+  saree:  { img: './assets/4c19d60d14d552645b0055e58ae0b65a.jpg', sm: './assets/5c8914622517106b4d19f5d53b097ecb.jpg', label: 'Traditional · silk saree' },
+  bench:  { img: './assets/4ec91f27ac0de307a1f604600f08d880.jpg', sm: './assets/545de399943d345e8785e4a81f37dbbf.jpg', label: 'Garden bench portrait' },
+  blur:   { img: './assets/0793270116a948a288b0aabb65efd6a5.jpg', sm: './assets/6dabd8185f90502e7fc6e2165034adae.jpg', label: 'Motion portrait · B&W' },
+  temple: { img: './assets/b694c7b1dd24ef3d18d3a25de5d4f0e5.jpg', sm: './assets/41e74dd23a3940e5a9e430c7e7f26587.jpg', label: 'Temple tank at sunset' },
+  beach:  { img: './assets/6a80bb7b079634a814d6b3cc72efe5ef.jpg', sm: './assets/4063addde02fea2797fc1d4570ae5c9b.jpg', label: 'Pink sky · shoreline' },
+  murals: { img: './assets/9c46303a891bc48d7bb683b4c07b2e89.jpg', sm: './assets/fd7f5eea4370b7aa9dacf35af4d0ea2f.jpg', label: 'Boats & murals' },
+  frame:  { img: './assets/ba2fb0919e5c80bc20ee1c5cbfb4b645.jpg', sm: './assets/892a468d87edf3e46ed03787e04c6d6b.jpg', label: 'A frame within a frame' },
+  alley:  { img: './assets/ba427177852931beba574bde2d7d9bea.jpg', sm: './assets/ebac5bb7f4077592664d57ec63ed2666.jpg', label: 'Afternoon rest · B&W' },
+  tower:  { img: './assets/f8c0e8eec6865a75f37a258ebd9b09e1.jpg', sm: './assets/8188e424d43741e08986f0ff7693eeec.jpg', label: 'Lighthouse · storm light' }
+};
+const MOSAIC = [
+  { cls: 's-a', bg: T.harbour, ...P.rxz, src: P.rxz.sm, pos: '45% 60%' },
+  { cls: 's-b', bg: T.noir, ...P.sunset, src: P.sunset.sm, pos: '50% 48%' },
+  { cls: 's-c', bg: T.dusk, ...P.beach, src: P.beach.sm, pos: '50% 55%' },
+  { cls: 's-d', bg: T.neon, ...P.spot, src: P.spot.sm, pos: '50% 42%' },
+  { cls: 's-e', bg: T.bone, ...P.bnArch, src: P.bnArch.sm, pos: '50% 30%' },
+  { cls: 's-f', bg: T.teal, ...P.wheel, src: P.wheel.sm, pos: '50% 35%' },
+  { cls: 's-g', bg: T.amber, ...P.bridge, src: P.bridge.img, pos: '50% 62%' }
+];
+const COLS = [
+  { num: '/01', title: 'Automotive', bg: T.harbour, cover: P.bloom.sm, frames: [P.bloom, P.rxz, P.night, P.bridge, P.hilux] },
+  { num: '/02', title: 'Portraits & Models', bg: T.noir, cover: P.spot.sm, frames: [P.spot, P.red, P.saree, P.bench, P.blur] },
+  { num: '/03', title: 'Maternity & Baby', bg: T.bone, cover: P.shades.sm, frames: [P.shades, P.bday, P.matA, P.matB, P.matC] },
+  { num: '/04', title: 'Food & Restaurants', bg: T.gold, cover: P.sunset.sm, frames: [P.sunset, P.orange, P.xmas, P.terrace, P.glass] },
+  { num: '/05', title: 'Street & Nature', bg: T.teal, cover: P.temple.sm, frames: [P.temple, P.beach, P.murals, P.frame, P.alley, P.tower] },
+  { num: '/06', title: 'Light & Motion', bg: T.neon, cover: P.wheel.sm, frames: [P.wheel, P.fair, P.wave] },
+  { num: '/07', title: 'Culture & Events', bg: T.amber, cover: P.bnSun.sm, frames: [P.bnSun, P.bnArch, P.bnWing, P.crowd, P.troupe] }
+];
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { set: null, idx: 0, sent: false }; }
+  sets() {
+    const s = {
+      hero: { title: 'Signature', items: [{ bg: '#0C0C0E', ...P.night }] },
+      mosaic: { title: 'Selected frames', items: MOSAIC.map(m => ({ bg: m.bg, img: m.img, sm: m.sm, label: m.label })) }
+    };
+    COLS.forEach((c, i) => { s['c' + i] = { title: c.title, items: c.frames.map((f, j) => typeof f === 'string' ? ({ bg: f, label: '[' + c.title + ' — frame ' + (j + 1) + ']' }) : ({ bg: '#0C0C0E', ...f })) }; });
+    return s;
+  }
+  renderVals() {
+    const open = (set, idx) => () => this.setState({ set, idx });
+    const all = this.sets();
+    const cur = this.state.set ? all[this.state.set] : null;
+    const n = cur ? cur.items.length : 0;
+    const i = this.state.idx;
+    const lb = cur ? {
+      open: true, title: cur.title, counter: String(i + 1).padStart(2, '0') + ' / ' + String(n).padStart(2, '0'),
+      bg: cur.items[i].bg, label: cur.items[i].label, img: cur.items[i].img, hasImg: !!cur.items[i].img, noImg: !cur.items[i].img,
+      thumbs: cur.items.map((it, j) => ({ n: j + 1, bg: it.bg, sm: it.sm, hasImg: !!it.sm, ring: j === i ? '#F5B800' : 'transparent', go: () => this.setState({ idx: j }) }))
+    } : { open: false, thumbs: [] };
+    return {
+      mosaic: MOSAIC.map((m, j) => ({ ...m, hasImg: !!m.src, open: open('mosaic', j) })),
+      collections: COLS.map((c, j) => ({ ...c, hasImg: !!c.cover, count: c.frames.length, open: open('c' + j, 0) })),
+      heroOpen: open('hero', 0),
+      lb,
+      close: () => this.setState({ set: null }),
+      prev: () => this.setState({ idx: (i - 1 + n) % n }),
+      next: () => this.setState({ idx: (i + 1) % n }),
+      sent: this.state.sent,
+      notSent: !this.state.sent,
+      submit: (e) => { e.preventDefault(); this.setState({ sent: true }); },
+      reset: () => this.setState({ sent: false })
+    };
+  }
+}
+</script>
+</body>
+</html>
